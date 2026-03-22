@@ -4,14 +4,13 @@ import './App.css';
 
 function App() {
   const [smiles, setSmiles] = useState('CBr');
-  const [rotate, setRotate] = useState(0);
 
   const examples = [
-    { label: 'Methyl bromide', smiles: 'CBr', rotate: 0 },
-    { label: 'Hydroxide', smiles: '[OH-]', rotate: 0 },
-    { label: 'Ethanol', smiles: 'CCO', rotate: 0 },
-    { label: 'Benzene', smiles: 'c1ccccc1', rotate: 0 },
-    { label: 'Acetic acid', smiles: 'CC(=O)O', rotate: 90 },
+    { label: 'Methyl bromide', smiles: 'CBr' },
+    { label: 'Hydroxide', smiles: '[OH-]' },
+    { label: 'Ethanol', smiles: 'CCO' },
+    { label: 'Benzene', smiles: 'c1ccccc1' },
+    { label: 'Acetic acid', smiles: 'CC(=O)O' },
   ];
 
   return (
@@ -32,14 +31,14 @@ function App() {
 
       <div className="examples">
         {examples.map((ex) => (
-          <button key={ex.smiles} onClick={() => { setSmiles(ex.smiles); setRotate(ex.rotate); }}>
+          <button key={ex.smiles} onClick={() => setSmiles(ex.smiles)}>
             {ex.label}
           </button>
         ))}
       </div>
 
       <div className="molecule-display">
-        <MoleculeSVG smiles={smiles} width={400} height={300} rotate={rotate} />
+        <MoleculeSVG smiles={smiles} width={400} height={300} />
       </div>
     </div>
   );
